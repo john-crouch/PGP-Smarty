@@ -1,0 +1,79 @@
+# Temporary files
+.tmp/
+*.tmp
+*.log
+
+# GPG test files
+/tmp/gp-output.txt
+/tmp/gpg-output.txt
+
+# Key exports (sensitive)
+pgp-export/
+*.asc
+*.gpg
+*.key
+*.rev
+
+# Test artifacts
+test-cards.txt
+test-log-*.md
+.test-summary
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+._.DS_Store
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.o
+*.so
+*.dylib
+
+# Python (if adding Python tools)
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+ENV/
+
+# Node (if adding Node tools)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Documentation builds
+docs/_build/
+site/
+
+# Test coverage
+coverage/
+.coverage
+htmlcov/
+
+# Private data
+secrets/
+private/
+*.pem
+*.p12
+
+# Card-specific
+*.cap.backup
+card-data/

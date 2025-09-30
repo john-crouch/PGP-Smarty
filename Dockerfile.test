@@ -1,0 +1,49 @@
+# Dockerfile for testing PGP-Smarty script
+# Multi-stage build for testing different distributions
+
+# Ubuntu/Debian test environment
+FROM ubuntu:22.04 AS ubuntu-test
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y \
+    bash \
+    coreutils \
+    wget \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /test
+COPY setup-pgp-javacard.sh .
+COPY test-runner.sh .
+RUN chmod +x *.sh
+
+CMD ["/bin/bash"]
+
+# Arch Linux test environment
+FROM archlinux:latest AS arch-test
+RUN pacman -Syu --noconfirm && pacman -S --noconfirm \
+    bash \
+    coreutils \
+    wget \
+    curl
+
+WORKDIR /test
+COPY setup-pgp-javacard.sh .
+COPY test-runner.sh .
+RUN chmod +x *.sh
+
+CMD ["/bin/bash"]
+
+# Fedora test environment
+FROM fedora:39 AS fedora-test
+RUN dnf install -y \
+    bash \
+    coreutils \
+    wget \
+    curl
+
+WORKDIR /test
+COPY setup-pgp-javacard.sh .
+COPY test-runner.sh .
+RUN chmod +x *.sh
+
+CMD ["/bin/bash"]
